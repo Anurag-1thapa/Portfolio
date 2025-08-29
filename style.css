@@ -1,0 +1,173 @@
+/* Custom styles for CSS demo */
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f39c12;
+    --text-color: #333;
+    --light-color: #f4f4f4;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background: var(--light-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--primary-color);
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--secondary-color);
+}
+
+.styled-button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.styled-button:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.color-box {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    background: var(--primary-color);
+    transition: all 0.5s ease;
+}
+
+.color-box:hover {
+    background: var(--secondary-color);
+    transform: rotate(45deg);
+}
+
+.animated-text {
+    font-size: 24px;
+    text-align: center;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+.gradient-background {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    margin: 20px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin: 20px 0;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Theme styles for dark and light mode */
+body.dark-theme {
+    background: #181a1b !important;
+    color: #f4f4f4 !important;
+}
+body.light-theme {
+    background: var(--light-color) !important;
+    color: var(--text-color) !important;
+}
+
+.navbar.dark-theme {
+    background: #23272b !important;
+    color: #f4f4f4 !important;
+}
+.navbar.light-theme {
+    background: #f8f9fa !important;
+    color: #333 !important;
+}
+
+.hero.dark-theme {
+    background: #23272b !important;
+    color: #f4f4f4 !important;
+}
+.hero.light-theme {
+    background: url('images/hero-bg.jpg') center/cover no-repeat !important;
+    color: #fff !important;
+}
+
+.card.dark-theme {
+    background: #23272b !important;
+    color: #f4f4f4 !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+}
+.card.light-theme {
+    background: #fff !important;
+    color: #333 !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+}
+
+footer.dark-theme {
+    background: #181a1b !important;
+    color: #f4f4f4 !important;
+}
+footer.light-theme {
+    background: #23272b !important;
+    color: #fff !important;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .color-box {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .animated-text {
+        font-size: 20px;
+    }
+}

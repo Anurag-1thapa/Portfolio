@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .dark-mode {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: #f1f1f1;
+        }
+        header {
+            width: 100vw;
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* text-fill-color: transparent; */
+            animation: fadeInDown 1s;
+            text-shadow: 0 4px 24px rgba(221,36,118,0.25);
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .demo-section {
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            border: 2px solid rgba(255,255,255,0.18);
+            margin: 24px 0;
+            padding: 40px 28px;
+            width: 100%;
+            max-width: 520px;
+            transition: box-shadow 0.3s, transform 0.3s, border-color 0.5s;
+            animation: fadeInUp 1s;
+            position: relative;
+            overflow: hidden;
+        }
+        .demo-section::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 28px;
+            pointer-events: none;
+            background: linear-gradient(90deg, #ff512f, #2575fc, #dd2476, #6a11cb);
+            opacity: 0.5;
+            z-index: 0;
+            filter: blur(8px);
+            animation: borderGlow 3s linear infinite;
+        }
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.5; }
+        }
+        .demo-section:hover {
+            box-shadow: 0 16px 40px 0 rgba(31, 38, 135, 0.45);
+            transform: translateY(-5px) scale(1.03);
+            border-color: #ff512f;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: block;
+            color: #ff512f;
+            filter: drop-shadow(0 2px 8px #ff512f88);
+        }
+        button {
+            padding: 14px 32px;
+            margin: 10px 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            color: #fff;
+            box-shadow: 0 4px 14px 0 rgba(221,36,118,0.25);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        button:active::after {
+            content: '';
+            position: absolute;
+            left: 50%; top: 50%;
+            width: 120%; height: 120%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.1);
+            animation: ripple 0.4s linear;
+            z-index: 1;
+        }
+        @keyframes ripple {
+            to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+        button:hover {
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            transform: scale(1.09);
+            box-shadow: 0 8px 24px 0 rgba(37,117,252,0.25);
+        }
+        #dynamic-text {
+            font-size: 1.5rem;
+            margin: 10px 0 18px 0;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: color 0.3s;
+        }
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-right: 12px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(31,38,135,0.10);
+            transition: background 0.3s;
+        }
+        input:focus {
+            background: rgba(255,255,255,0.35);
+        }
+        input::placeholder {
+            color: #eee;
+        }
+        ul#dynamic-list {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        ul#dynamic-list li {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            padding: 8px 16px;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(31,38,135,0.10);
+            transition: background 0.3s, transform 0.2s;
+        }
+        ul#dynamic-list li:hover {
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            transform: scale(1.05);
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .demo-section { padding: 18px 8px; max-width: 98vw; }
+            button { font-size: 0.95rem; padding: 10px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JavaScript Interaction Demo</h1>
+    </header>
+    <div class="demo-section">
+        <span class="section-icon"><i class="bi bi-type"></i></span>
+        <h2>Text Change Demo</h2>
+        <p id="dynamic-text">Click the button to change this text!</p>
+        <button onclick="changeText()">Change Text</button>
+    </div>
+    <div class="demo-section">
+        <span class="section-icon"><i class="bi bi-hand-index-thumb"></i></span>
+        <h2>Click Counter</h2>
+        <p id="click-count">Button clicked 0 times</p>
+        <button onclick="countClicks()">Count Clicks</button>
+    </div>
+    <div class="demo-section">
+        <span class="section-icon"><i class="bi bi-list-check"></i></span>
+        <h2>Dynamic List</h2>
+        <input type="text" id="item-input" placeholder="Enter an item">
+        <button onclick="addItem()">Add Item</button>
+        <ul id="dynamic-list"></ul>
+    </div>
+    <div class="demo-section">
+        <span class="section-icon"><i class="bi bi-moon-stars"></i></span>
+        <h2>Theme Toggle</h2>
+        <button id="dark-mode-btn" onclick="toggleDarkMode()">Switch to Dark Mode</button>
+    </div>
+    <script>
+    // Text Change Demo
+    function changeText() {
+        document.getElementById('dynamic-text').textContent = 'The text has been changed!';
+    }
+
+    // Click Counter
+    let clickCount = 0;
+    function countClicks() {
+        clickCount++;
+        document.getElementById('click-count').textContent = `Button clicked ${clickCount} times`;
+    }
+
+    // Dynamic List
+    function addItem() {
+        const input = document.getElementById('item-input');
+        const value = input.value.trim();
+        if (value) {
+            const li = document.createElement('li');
+            li.textContent = value;
+            document.getElementById('dynamic-list').appendChild(li);
+            input.value = '';
+        }
+    }
+
+    // Theme Toggle
+    function toggleDarkMode() {
+        const body = document.body;
+        const btn = document.getElementById('dark-mode-btn');
+        const isDark = body.classList.toggle('dark-mode');
+        if (isDark) {
+            btn.textContent = 'Switch to Light Mode';
+            localStorage.setItem('jsDemoDarkMode', 'true');
+        } else {
+            btn.textContent = 'Switch to Dark Mode';
+            localStorage.setItem('jsDemoDarkMode', 'false');
+        }
+    }
+    // On load, set theme from localStorage
+    window.addEventListener('DOMContentLoaded', function() {
+        const isDark = localStorage.getItem('jsDemoDarkMode') === 'true';
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+            document.getElementById('dark-mode-btn').textContent = 'Switch to Light Mode';
+        }
+    });
+    </script>
+</body>
+</html>
